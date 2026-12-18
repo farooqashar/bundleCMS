@@ -1,5 +1,3 @@
-// @flow
-
 /* -----------------Globals--------------- */
 import React, { useState } from 'react';
 
@@ -12,17 +10,9 @@ import {
 import Link from 'next/link';
 
 /* -----------------Types--------------- */
-type Props = {
-  variant: string,
-  dialogTitle: string,
-  cancelTitle: string,
-  discardTitle: string,
-  discardLink: string,
-  cancelLink: string,
-}
 
 /* -----------------Component--------------- */
-const Footer = (props: Props) => {
+const Footer = (props) => {
   const {
     variant, dialogTitle, cancelTitle, discardTitle, discardLink, cancelLink,
   } = props;

@@ -8,7 +8,7 @@ import { ChevronRight } from "mdi-material-ui";
 import Link from "next/link";
 
 /* -----------------Component--------------- */
-const BreadCrumbsPage = ({ breadcrumbs }) => (
+const BreadCrumbsPage = ({ breadcrumbs = [] }) => (
   <Breadcrumbs separator={<ChevronRight />} aria-label="breadcrumb">
     {breadcrumbs.map(({ path, name }, index) =>
       index + 1 < breadcrumbs.length ? (

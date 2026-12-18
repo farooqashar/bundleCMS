@@ -1,11 +1,11 @@
 /* -----------------Child Components--------------- */
-import BundlesOptions from "../../components/BundlesOptions.jsx";
+import BundlesOptions from "../../../../components/admin/BundlesOptions.jsx";
 
 /* -----------------Nextjs--------------- */
 import { useRouter } from "next/router";
 
 /* -----------------Utils--------------- */
-import { getBundle, getBundleOptionsTitle } from "../../utils.jsx";
+import { getBundle, getBundleOptionsTitle } from "../../../../lib/admin/utils.jsx";
 
 
 /* -----------------Page--------------- */
@@ -18,6 +18,9 @@ const Page = ({ id, title, optionsTitle}) => {
 export const getServerSideProps = async (context) => {
   const { id } = context.params;
   const bundle = getBundle(id);
+  if (!bundle) {
+    return { notFound: true };
+  }
   const { title } = bundle;
   const optionsTitle = getBundleOptionsTitle();
   return {

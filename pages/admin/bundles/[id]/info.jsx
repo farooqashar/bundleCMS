@@ -1,5 +1,5 @@
 /* -----------------Child Components--------------- */
-import BundleInfo from "../../components/BundleInfo.jsx";
+import BundleInfo from "../../../../components/admin/BundleInfo.jsx";
 
 /* -----------------Nextjs--------------- */
 import { useRouter } from "next/router";
@@ -16,7 +16,7 @@ import {
   getBundleInfo, 
   getManageBundleInfoTitle, 
   getBundle
-} from "../../utils.jsx";
+} from "../../../../lib/admin/utils.jsx";
 
 /* -----------------Page--------------- */
 const Page = ({
@@ -53,6 +53,9 @@ export const getServerSideProps = async (context) => {
 
   const { id } = context.params;
   const bundle = getBundle(id);
+  if (!bundle) {
+    return { notFound: true };
+  }
   const { title } = bundle;
 
   const optionsTitle = getManageBundleInfoTitle();

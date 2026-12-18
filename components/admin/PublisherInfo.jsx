@@ -2,10 +2,10 @@
 import React from "react";
 
 /* -----------------Child components--------------- */
-import BreadCrumbsPage from "..//components/Breadcrumbs.jsx";
-import CustomTextField from "..//components/textField.jsx";
-import Header from "..//components/header.jsx";
-import Footer from "..//components/footer.jsx";
+import BreadCrumbsPage from "./Breadcrumbs.jsx";
+import CustomTextField from "./textField.jsx";
+import Header from "./header.jsx";
+import Footer from "./footer.jsx";
 
 /* -----------------Nextjs--------------- */
 import Head from "next/head";

@@ -2,15 +2,15 @@
 import { Paper, Container } from "@material-ui/core";
 
 /* -----------------Child components--------------- */
-import Header from "..//components/header.jsx";
-import ListTable from "..//components/ListTable.jsx";
+import Header from "./header.jsx";
+import ListTable from "./ListTable.jsx";
 
 
 /* -----------------Nextjs--------------- */
 import Head from "next/head";
 
 /* -----------------Constants--------------- */
-import { publisherBreadcrumbs } from "..//constants.jsx";
+import { publisherBreadcrumbs } from "../../lib/admin/constants.jsx";
 
 /* -----------------Componennt--------------- */
 const MainPublishers = ({ publishers, title }) => {

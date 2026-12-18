@@ -1,5 +1,3 @@
-// @flow
-
 /* -----------------Globals--------------- */
 import React, { useState } from 'react';
 
@@ -12,13 +10,9 @@ import TextField from '@material-ui/core/TextField';
 const filter = createFilterOptions();
 
 /* -----------------Types--------------- */
-type Props = {
-  options: string[],
-  label: string,
-}
 
 /* -----------------Component--------------- */
-const CustomAutocomplete = (props: Props) => {
+const CustomAutocomplete = (props) => {
   const { options, label } = props;
 
   const [value, setValue] = useState(null);
