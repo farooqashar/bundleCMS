@@ -11,6 +11,8 @@ import Link from 'next/link';
 
 /* -----------------Types--------------- */
 
+const OptionalLink = ({ href, children }) => (href ? <Link href={href}>{children}</Link> : children);
+
 /* -----------------Component--------------- */
 const Footer = (props) => {
   const {
@@ -45,17 +47,17 @@ const Footer = (props) => {
           {dialogTitle}
         </DialogTitle>
         <DialogActions>
-          <Link href={cancelLink}>
+          <OptionalLink href={cancelLink}>
             <Button autoFocus onClick={handleClose} color="primary">
               {cancelTitle}
             </Button>
-          </Link>
+          </OptionalLink>
 
-          <Link href={discardLink}>
+          <OptionalLink href={discardLink}>
             <Button autoFocus onClick={handleClose} color="primary">
               {discardTitle}
             </Button>
-          </Link>
+          </OptionalLink>
         </DialogActions>
       </Dialog>
 
