@@ -2,7 +2,7 @@
 import { useRouter } from "next/router";
 
 /* -----------------Child components--------------- */
-import PublisherInfo from "..//components/PublisherInfo.jsx";
+import PublisherInfo from "../../../components/admin/PublisherInfo.jsx";
 
 /* -----------------Utils--------------- */
 import {
@@ -10,7 +10,7 @@ import {
   getPublisherInfo,
   getManagePublisherTitle, 
   getPublisher
-} from "..//utils.jsx";
+} from "../../../lib/admin/utils.jsx";
 
 /* -----------------Page--------------- */
 const Page = ({publisherInfo, managePublishertitle, id, title }) => {
@@ -30,6 +30,12 @@ export const getServerSideProps = async (context) => {
   const { id } = context.params;  
 
   const publisher = getPublisher(id);
+
+  if (!publisher) {
+
+    return { notFound: true };
+
+  }
   const { title } = publisher;
 
   const publisherInfo = getPublisherInfo();

@@ -1,5 +1,3 @@
-// @flow
-
 /* -----------------Globals--------------- */
 import React, { useState } from 'react';
 
@@ -12,14 +10,9 @@ import {
 import CustomTextField from './textField';
 
 /* -----------------Types--------------- */
-type Props = {
-  dialogTitle: string,
-  prepopulated: string,
-  label: string
-}
 
 /* -----------------Component--------------- */
-const BundleDialog = (props: Props) => {
+const BundleDialog = (props) => {
   const { dialogTitle, prepopulated, label } = props;
   const [open, setOpen] = useState(false);
 

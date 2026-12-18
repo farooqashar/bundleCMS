@@ -1,5 +1,3 @@
-// @flow
-
 // WIP
 
 /* -----------------Globals--------------- */
@@ -14,14 +12,9 @@ import { TextField, Paper, Chip } from '@material-ui/core/';
 import DataTable from './dataTable';
 
 /* -----------------Types--------------- */
-type Props = {
-  options: [],
-  dialogLabel: string,
-  label: string
-}
 
 /* -----------------Component--------------- */
-const CustomTags = (props: Props) => {
+const CustomTags = (props) => {
   const { options, label, dialogLabel } = props;
 
   const [newValues, setNewValues] = useState([]);

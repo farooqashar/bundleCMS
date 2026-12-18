@@ -9,7 +9,7 @@ import Head from "next/head";
 import { Button, Typography, Box } from "@material-ui/core/";
 
 /* -----------------Utils--------------- */
-import { getAdminPageTitle } from "./utils.jsx";
+import { getAdminPageTitle } from "../../lib/admin/utils.jsx";
 
 /* -----------------Page--------------- */
 const Page = ({ title }) => {

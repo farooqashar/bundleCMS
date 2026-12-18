@@ -1,8 +1,8 @@
 /* -----------------Child components--------------- */
-import MainPublishers from "..//components/MainPublishers.jsx";
+import MainPublishers from "../../../components/admin/MainPublishers.jsx";
 
 /* -----------------Utils--------------- */
-import { getAllPublishers, getPublishersTitle } from "..//utils.jsx";
+import { getAllPublishers, getPublishersTitle } from "../../../lib/admin/utils.jsx";
 
 /* -----------------Page--------------- */
 const Page = ({ publishers, title }) => {

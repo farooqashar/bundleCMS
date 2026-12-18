@@ -1,8 +1,8 @@
 /* -----------------Child components--------------- */
-import MainBundles from "../components/MainBundles";
+import MainBundles from "../../../components/admin/MainBundles";
 
 /* -----------------Utils--------------- */
-import { getAllBundles, getBundlesTitle } from "..//utils.jsx";
+import { getAllBundles, getBundlesTitle } from "../../../lib/admin/utils.jsx";
 
 /* -----------------Page--------------- */
 const Page = ({ bundles, title }) => {

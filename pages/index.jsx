@@ -5,7 +5,7 @@ import React from "react";
 import {Button,Container, Box} from "@material-ui/core";
 
 /* -----------------Utils--------------- */
-import { getDashboardTitle } from "./admin/utils.jsx";
+import { getDashboardTitle } from "../lib/admin/utils.jsx";
 
 /* -----------------Nextjs--------------- */
 import Link from "next/link";

@@ -1,11 +1,9 @@
-// @flow
-
 /* -----------------Globals--------------- */
 import React, { useState } from 'react';
 
 /* -----------------Child Components--------------- */
 import Header from './header';
-import AlertDialog from '../../common/dialogs/AlertDialog';
+import AlertDialog from '../AlertDialog';
 
 /* -----------------Nextjs--------------- */
 import Head from 'next/head';
@@ -47,25 +45,18 @@ const styles = () => ({
 });
 
 /* -----------------Types--------------- */
-type Props = {
-  title: string,
-  id: number,
-  plansTitle: string,
-  bundleID: number,
-  plan: *
-}
 
 /* -----------------Component--------------- */
-const BundlePlan = (props: Props) => {
+const BundlePlan = (props) => {
   const {
     title,
     id,
     plansTitle,
-    bundleID,
-    plan,
+    id: bundleID,
+    prepopulated: plan = {},
   } = props;
 
-  const [planDuration, setPlanDuration] = useState(plan.duration);
+  const [planDuration, setPlanDuration] = useState(plan.planDuration);
   const [price, setPrice] = useState(plan.price);
   const [planInterval, setPlanInterval] = useState(plan.interval);
   const [lifetime, setLifetime] = useState(false);
@@ -90,20 +81,20 @@ const BundlePlan = (props: Props) => {
         <Header
           breadcrumbs={[
             {
-              link: '/admin',
-              title: 'Admin page',
+              path: '/admin',
+              name: 'Admin page',
             },
             {
-              link: '/admin/bundles',
-              title: 'Bundles',
+              path: '/admin/bundles',
+              name: 'Bundles',
             },
             {
-              link: `/admin/bundles/${bundleID}`,
-              title,
+              path: `/admin/bundles/${bundleID}`,
+              name: title,
             },
             {
-              link: `/admin/bundles/${bundleID}/plans`,
-              title: 'Plans',
+              path: `/admin/bundles/${bundleID}/plans`,
+              name: 'Plans',
             },
           ]}
           variant="Save"

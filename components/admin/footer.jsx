@@ -1,5 +1,3 @@
-// @flow
-
 /* -----------------Globals--------------- */
 import React, { useState } from 'react';
 
@@ -12,17 +10,11 @@ import {
 import Link from 'next/link';
 
 /* -----------------Types--------------- */
-type Props = {
-  variant: string,
-  dialogTitle: string,
-  cancelTitle: string,
-  discardTitle: string,
-  discardLink: string,
-  cancelLink: string,
-}
+
+const OptionalLink = ({ href, children }) => (href ? <Link href={href}>{children}</Link> : children);
 
 /* -----------------Component--------------- */
-const Footer = (props: Props) => {
+const Footer = (props) => {
   const {
     variant, dialogTitle, cancelTitle, discardTitle, discardLink, cancelLink,
   } = props;
@@ -55,17 +47,17 @@ const Footer = (props: Props) => {
           {dialogTitle}
         </DialogTitle>
         <DialogActions>
-          <Link href={cancelLink}>
+          <OptionalLink href={cancelLink}>
             <Button autoFocus onClick={handleClose} color="primary">
               {cancelTitle}
             </Button>
-          </Link>
+          </OptionalLink>
 
-          <Link href={discardLink}>
+          <OptionalLink href={discardLink}>
             <Button autoFocus onClick={handleClose} color="primary">
               {discardTitle}
             </Button>
-          </Link>
+          </OptionalLink>
         </DialogActions>
       </Dialog>
 

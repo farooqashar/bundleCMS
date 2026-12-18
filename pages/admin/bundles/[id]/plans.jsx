@@ -2,7 +2,7 @@
 import { useRouter } from "next/router";
 
 /* -----------------Child Components--------------- */
-import BundlePlan from "../../components/BundlePlan.jsx";
+import BundlePlan from "../../../../components/admin/BundlePlan.jsx";
 
 /* -----------------Utils--------------- */
 import {
@@ -10,7 +10,7 @@ import {
   getInterval,
   getCurrency,
   getPlanInfo, getBundle, getBundlePlansTitle
-} from "../../utils.jsx";
+} from "../../../../lib/admin/utils.jsx";
 
 /* -----------------Page--------------- */
 const Page = ({ bundles, interval, currency, title, plansTitle, id}) => {
@@ -32,6 +32,9 @@ export const getServerSideProps = async (context) => {
 
   const { id } = context.params;
   const bundle = getBundle(id);
+  if (!bundle) {
+    return { notFound: true };
+  }
   const { title } = bundle;
   const plansTitle = getBundlePlansTitle();
 

@@ -1,17 +1,16 @@
-// @flow
-
 /* -----------------Globals--------------- */
 import React, { useState } from 'react';
 
 /* -----------------Child Components--------------- */
-import CustomMultiSelect from './CustomMultiSelect';
+import CustomMultiSelect from './CustomTags';
 import CustomTextField from './textField';
 import Header from './header';
-import AlertDialog from '../../common/dialogs/AlertDialog';
-import ImagePickerDialog from '../../create/ImagePickerDialog';
+import AlertDialog from '../AlertDialog';
+import ImagePickerDialog from '../ImagePickerDialog';
 
 /* -----------------Formik--------------- */
 import { Formik, Form } from 'formik';
+import * as Yup from 'yup';
 
 /* -----------------Nextjs--------------- */
 import Head from 'next/head';
@@ -43,8 +42,7 @@ import {
   getAllCategories,
   getAllPublishers,
   getNextBundles,
-  bundleInfoformRequiredness,
-} from './utils';
+} from '../../lib/admin/utils';
 
 /* -----------------Styles--------------- */
 const styles = theme => ({
@@ -64,23 +62,14 @@ const styles = theme => ({
 });
 
 /* -----------------Types--------------- */
-type Props = {
-  prepopulated: *,
-  optionsTitle: string,
-  title: string,
-  cancelLink: string,
-  discardLink: string,
-  breadcrumbs: [],
-  link: string,
-  dialogTitle: string,
-  cancelTitle: string,
-  discardTitle: string,
-  variant: string,
-  id: string
-}
+
+const bundleInfoformRequiredness = Yup.object().shape({
+  description: Yup.string().required('Required'),
+  tagline: Yup.string().required('Required'),
+});
 
 /* -----------------Component--------------- */
-const BundleInfo = (props: Props) => {
+const BundleInfo = (props) => {
   const {
     prepopulated,
     optionsTitle,

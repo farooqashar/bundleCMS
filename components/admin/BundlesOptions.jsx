@@ -2,8 +2,8 @@
 import React from "react";
 
 /* -----------------Child Components--------------- */
-import BreadCrumbsPage from "..//components/Breadcrumbs.jsx";
-import Header from "..//components/header.jsx";
+import BreadCrumbsPage from "./Breadcrumbs.jsx";
+import Header from "./header.jsx";
 
 /* -----------------Nextjs--------------- */
 import Link from "next/link";

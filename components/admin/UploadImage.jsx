@@ -1,5 +1,3 @@
-// @flow
-
 /* -----------------Globals--------------- */
 import React, { useState, createRef } from 'react';
 
@@ -8,11 +6,8 @@ import { Button } from '@material-ui/core';
 import { CloudUpload, Delete } from '@material-ui/icons';
 
 /* -----------------Types--------------- */
-type Props = {
-  title: string,
-}
 
-const UploadImage = (props: Props) => {
+const UploadImage = (props) => {
   const { title } = props;
 
   const [image, setImage] = useState('');

@@ -1,5 +1,3 @@
-// @flow
-
 /* -----------------Globals--------------- */
 import React, { useState, useEffect } from 'react';
 
@@ -13,17 +11,12 @@ import DeleteIcon from '@material-ui/icons/Delete';
 import Tooltip from '@material-ui/core/Tooltip';
 
 /* -----------------React Beautiful DND--------------- */
-import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
+import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
 
 /* -----------------Types--------------- */
-type Props = {
-  data: [],
-  label: string,
-  mutable: boolean
-}
 
 /* -----------------Component--------------- */
-const DataTable = (props: Props) => {
+const DataTable = (props) => {
   const { data, label, mutable } = props;
   const [newValues, setNewValues] = useState(data);
 
