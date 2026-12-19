@@ -1,5 +1,5 @@
 /* -----------------Globals--------------- */
-import React, { useState } from 'react';
+import React from 'react';
 
 /* -----------------MaterialUI--------------- */
 import {
@@ -19,7 +19,6 @@ const Footer = (props) => {
     variant, dialogTitle, cancelTitle, discardTitle, discardLink, cancelLink,
   } = props;
 
-  const [deleteStatus, setDeleteStatus] = useState(true);
   const [open, setOpen] = React.useState(false);
 
   const handleClickOpen = () => {
@@ -36,11 +35,9 @@ const Footer = (props) => {
       alignItems="center"
       justifyContent="space-between"
     >
-      {deleteStatus ? (
-        <Button color="error" onClick={handleClickOpen}>
-          {variant}
-        </Button>
-      ) : null}
+      <Button color="error" onClick={handleClickOpen}>
+        {variant}
+      </Button>
 
       <Dialog onClose={handleClose} aria-labelledby="customized-dialog-title" open={open}>
         <DialogTitle id="customized-dialog-title" onClose={handleClose}>
